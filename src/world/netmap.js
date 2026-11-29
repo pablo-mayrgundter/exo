@@ -44,7 +44,7 @@ const BASE_SAMPLES = (n) => n === 3 || n === 6 || n % 60 === 0
 export function makeNetMap({ renderer, background, search = globalThis.location?.search ?? '' }) {
   const params = new URLSearchParams(search)
   const { src, origin, rejected } = resolveNetMapSrc({ param: params.get('netmap_src'), pageOrigin: globalThis.location?.origin, dev: !!import.meta.env?.DEV })
-  if (rejected) console.warn(`[netmap] ignoring netmap_src=${rejected}: not pablo-mayrgundter.github.io (a loopback guest needs a loopback page)`)
+  if (rejected) console.warn(`[netmap] ignoring netmap_src=${rejected}: not netmap.live (a loopback guest needs a loopback page)`)
   const url = new URL(src)
   url.searchParams.set('output', 'linear')
 

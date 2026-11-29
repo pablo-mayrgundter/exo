@@ -43,7 +43,7 @@ import { MANIFESTO, MIST, MAX } from './content.js'
 
 const $ = (id) => document.getElementById(id)
 const params = new URLSearchParams(location.search)
-const NETMAP = 'https://pablo-mayrgundter.github.io/netmap/'
+const NETMAP = 'https://netmap.live/'
 // Phones and tablets get buttons for what keys do, and a lighter renderer
 // (touch.js). `?touch` / `?touch=0` force it either way.
 const touch = touchMode(params)

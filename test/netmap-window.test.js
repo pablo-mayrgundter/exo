@@ -16,11 +16,11 @@ const ORBITS_HELLO = { type: 'layer:hello', version: 1, adapter: 'celestiary-orb
 describe('the guest page', () => {
   const prod = 'https://exo.cafe'
   it("is netmap's map.html by default", () => {
-    expect(resolveNetMapSrc({ pageOrigin: prod })).toEqual({ src: NETMAP_MAP_SRC, origin: 'https://pablo-mayrgundter.github.io', rejected: null })
+    expect(resolveNetMapSrc({ pageOrigin: prod })).toEqual({ src: NETMAP_MAP_SRC, origin: 'https://netmap.live', rejected: null })
   })
   it("takes netmap's PR previews on a deployed page, to try a change before it merges", () => {
-    const pr = 'https://pablo-mayrgundter.github.io/netmap/pr-preview/pr-25/map.html'
-    expect(resolveNetMapSrc({ param: pr, pageOrigin: prod })).toEqual({ src: pr, origin: 'https://pablo-mayrgundter.github.io', rejected: null })
+    const pr = 'https://netmap.live/pr-preview/pr-25/map.html'
+    expect(resolveNetMapSrc({ param: pr, pageOrigin: prod })).toEqual({ src: pr, origin: 'https://netmap.live', rejected: null })
   })
   it('ignores a loopback or other origin on a deployed page', () => {
     for (const p of ['http://127.0.0.1:5481/map.html', 'https://localhost:5481/map.html', 'https://evil.example/map.html']) {
@@ -31,11 +31,11 @@ describe('the guest page', () => {
   })
   it("takes a loopback page or a netmap preview on a loopback page", () => {
     expect(resolveNetMapSrc({ param: 'http://127.0.0.1:5481/map.html', pageOrigin: 'http://localhost:4173' }).origin).toBe('http://127.0.0.1:5481')
-    expect(resolveNetMapSrc({ param: 'https://pablo-mayrgundter.github.io/netmap/pr-preview/pr-25/map.html', pageOrigin: 'http://localhost:4173' }).src)
-      .toBe('https://pablo-mayrgundter.github.io/netmap/pr-preview/pr-25/map.html')
+    expect(resolveNetMapSrc({ param: 'https://netmap.live/pr-preview/pr-25/map.html', pageOrigin: 'http://localhost:4173' }).src)
+      .toBe('https://netmap.live/pr-preview/pr-25/map.html')
   })
   it('refuses other origins, credentials and other schemes even on loopback', () => {
-    for (const p of ['https://evil.example/', 'http://user:pw@localhost:1/', 'javascript:alert(1)', 'http://pablo-mayrgundter.github.io/netmap/map.html', 'not a url']) {
+    for (const p of ['https://evil.example/', 'http://user:pw@localhost:1/', 'javascript:alert(1)', 'http://netmap.live/map.html', 'https://pablo-mayrgundter.github.io/netmap/map.html', 'not a url']) {
       expect(resolveNetMapSrc({ param: p, pageOrigin: 'http://localhost:4173' }).src).toBe(NETMAP_MAP_SRC)
     }
   })

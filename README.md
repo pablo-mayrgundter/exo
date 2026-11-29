@@ -102,7 +102,7 @@ by the community that gathers at [exo.cafe](https://exo.cafe).
     `?debug`) returns celestiary's perf snapshot and exo's replay times,
     to paste.
 - **Out the door, the Grid.** A gate on the street jacks you into
-  [NetMap](https://pablo-mayrgundter.github.io/netmap/), maps of the
+  [NetMap](https://netmap.live/), maps of the
   internet you can travel. The gate is a window onto it, live: NetMap's
   globe, drawn by NetMap itself (its `map.html`) and replayed into the
   street through NetGL, turning slowly over 0° N 0° E, where the die sits.

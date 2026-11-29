@@ -3,7 +3,7 @@
 // has a fixed page and an allow-list of origins. A `?<name>_src=`
 // override may name another page on an allowed origin (https) from any
 // page: the guest apps' own PR previews (celestiary.org/web/pr-preview/…,
-// pablo-mayrgundter.github.io/netmap/pr-preview/…), so a change that spans
+// netmap.live/pr-preview/…), so a change that spans
 // exo and a guest can be tried on the previews before either merges. A
 // loopback guest counts only on a page served from loopback (or a dev
 // server). Shared by the abode's sky (celestiary-sky.js) and the NetMap
