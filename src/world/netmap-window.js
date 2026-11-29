@@ -23,15 +23,15 @@
 // work: the GPU's work lands in whichever later frame waits on it.
 //
 // If the guest can't come, the gate stays as it was: a ring and a link (E
-// still jacks in). ?netmap_src= may name another pablo-mayrgundter.github.io
+// still jacks in). ?netmap_src= may name another netmap.live
 // page (netmap's PR previews) from any page, or a loopback guest from a page
 // served from loopback (guest-src.js). ?netmap=0 keeps the plain gate.
 import { DIE_GEO } from '../cosmic/units.js'
 import { resolveGuestSrc } from './guest-src.js'
 
-export const NETMAP_MAP_SRC = 'https://pablo-mayrgundter.github.io/netmap/map.html'
+export const NETMAP_MAP_SRC = 'https://netmap.live/map.html'
 /** Origins the guest may come from in any build. */
-export const NETMAP_ORIGINS = ['https://pablo-mayrgundter.github.io']
+export const NETMAP_ORIGINS = ['https://netmap.live']
 /** The window's size, pixels a side. */
 export const MAP_SIZE = 512
 /** How much of the frame's height the globe's disc spans. */
@@ -54,7 +54,7 @@ export const RESEND_MS = 30_000
 export const DIE_MARK = { lon: DIE_GEO.lon, lat: DIE_GEO.lat, rgb: [245, 200, 66] }
 
 /**
- * The guest page to load. `?netmap_src=` counts for a pablo-mayrgundter.github.io
+ * The guest page to load. `?netmap_src=` counts for a netmap.live
  * page from any page (a PR preview), and for a loopback guest on a loopback page.
  * @returns {{src: string, origin: string, rejected: string|null}}
  */
